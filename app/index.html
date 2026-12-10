@@ -29,6 +29,51 @@
   .btn:hover{filter:brightness(.96)}
   .btn.primary{background:var(--coral);color:#fff}
   .btn.pink{background:var(--pink);color:var(--ink)}
+  [hidden]{display:none!important}
+  .tabs{display:flex;gap:4px;margin-top:12px;background:#f4eeea;border-radius:11px;padding:4px}
+  .tab{flex:1;border:0;background:transparent;border-radius:8px;padding:8px;font:700 13.5px 'Raleway';cursor:pointer;color:var(--muted)}
+  .tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  /* editor de combos */
+  .combo-editor{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:10px}
+  .ce-help{font-size:12px;color:var(--muted);line-height:1.4;padding:0 2px}
+  .ce{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+  .ce-head{display:grid;grid-template-columns:1fr 28px 28px;gap:4px}
+  .ce-title{font:800 15px 'Raleway';padding:6px 8px;border:1.5px solid transparent;border-radius:8px;outline:none;min-width:0;color:var(--ink)}
+  .ce-title:hover,.ce-title:focus{border-color:var(--line)}
+  .ce-img{display:flex;gap:10px;align-items:center;margin-top:6px}
+  .ce-img > .tile{width:68px;height:68px;border-radius:12px}
+  .ce-img .acts{display:flex;flex-direction:column;gap:6px}
+  .btn.sm{padding:5px 9px;font-size:12px}
+  .illus-pick{display:flex;gap:5px}
+  .illus-pick .tile{width:32px;height:32px;border-radius:8px;cursor:pointer;outline:2px solid transparent;outline-offset:1px}
+  .illus-pick .tile.on{outline-color:var(--coral)}
+  .ce-items{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+  .ce-empty{font-size:12.5px;color:var(--muted);font-style:italic;padding:2px}
+  .ci{display:grid;grid-template-columns:44px 1fr auto 22px;gap:6px;align-items:center;font-size:13px}
+  .ci .qty{width:44px;padding:4px 4px;border:1.5px solid var(--line);border-radius:7px;font:600 13px 'Montserrat';text-align:center;outline:none}
+  .ci .nm{width:100%;min-width:0;padding:4px 6px;border:1.5px solid transparent;border-radius:7px;font:13px 'Open Sans';line-height:1.25;background:transparent;color:var(--ink);outline:none;text-overflow:ellipsis}
+  .ci .nm:hover,.ci .nm:focus{border-color:var(--line);background:#fff}
+  .ci .nm.edited{color:var(--coral);font-weight:600}
+  .ci .nm.free{font-style:italic}
+  .ci .nm.missing{color:#b5482b}
+  .ci .sub{font:600 12.5px 'Montserrat';color:var(--muted);white-space:nowrap}
+  .ci .rm{border:0;background:none;cursor:pointer;color:var(--muted);font-size:13px}
+  .ci .rm:hover{color:#b5482b}
+  .ce-add{position:relative;margin-top:6px}
+  .ce-add input{width:100%;padding:7px 9px;border:1.5px dashed var(--line);border-radius:8px;font:13px 'Open Sans';outline:none}
+  .ce-add input:focus{border-style:solid;border-color:var(--pink)}
+  .sugg{position:absolute;left:0;right:0;top:100%;z-index:5;background:#fff;border:1.5px solid var(--line);border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.1);max-height:250px;overflow:auto;margin-top:3px}
+  .sugg:empty{display:none}
+  .sugg div{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;font-size:13px;cursor:pointer}
+  .sugg div span:last-child{font:600 12px 'Montserrat';color:var(--muted);white-space:nowrap}
+  .sugg div.act,.sugg div:hover{background:var(--pink-soft)}
+  .sugg div.free span:first-child{font-style:italic}
+  .ce-sum{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .ce-sum input{width:50px;padding:4px 5px;border:1.5px solid var(--line);border-radius:7px;font:600 13px 'Montserrat';text-align:center;outline:none}
+  .ce-sum .final{margin-left:auto;font:700 17px 'Montserrat';color:var(--coral)}
+  .add-combo{border:2px dashed var(--line);background:transparent;border-radius:12px;padding:12px;font:700 14px 'Raleway';color:var(--coral);cursor:pointer;flex:none}
+  .add-combo:disabled{opacity:.45;cursor:default}
   .chk-only{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:10px;color:var(--muted);cursor:pointer}
 
   .list{flex:1;overflow:auto;padding:6px 10px 10px}
@@ -46,6 +91,20 @@
   .empty{padding:30px 14px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
 
   .panel footer{border-top:1px solid #f1e8e3;padding:12px 18px;display:flex;flex-direction:column;gap:8px}
+  .msgbox{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}
+  .msgbox summary{cursor:pointer;font:700 14px 'Raleway';list-style:none;display:flex;align-items:center;gap:6px}
+  .msgbox summary::before{content:"▸";color:var(--coral);transition:transform .15s}
+  .msgbox[open] summary::before{transform:rotate(90deg)}
+  .msgbox summary .badge{background:var(--coral);color:#fff;border-radius:99px;font:700 11px 'Open Sans';padding:1px 7px}
+  .msgbox summary .badge:empty{display:none}
+  .msg-row{display:grid;grid-template-columns:1fr 28px 28px;gap:4px;margin-top:6px}
+  .msg-row input,.msg-add input{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;font:13px 'Open Sans';outline:none;min-width:0}
+  .msg-row input:focus,.msg-add input:focus{border-color:var(--pink)}
+  .icon-btn{border:0;border-radius:7px;background:#f4eeea;cursor:pointer;font-size:14px;color:var(--ink)}
+  .icon-btn:hover{background:var(--pink-soft)}
+  .icon-btn:disabled{opacity:.35;cursor:default}
+  .msg-add{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px}
+  .msg-note{font-size:11.5px;color:var(--muted);margin-top:6px}
   .count{font-size:13px;color:var(--muted)}
   .count b{color:var(--ink)}
   .warn{font-size:12.5px;color:#b5482b;background:#fdece5;border-radius:8px;padding:7px 9px;display:none}
@@ -67,6 +126,13 @@
   .page h1{font-weight:800;font-size:46px;margin-top:8px;line-height:1}
   .sub{font-family:'Open Sans';font-size:15px;letter-spacing:2px;margin-top:4px;text-transform:uppercase}
 
+  .msgs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;width:680px;margin-top:12px}
+  .msgs:empty{display:none}
+  .msg{font-family:'Montserrat';font-weight:700;font-size:var(--mf,18px);line-height:1.2;padding:9px 22px;border-radius:999px;text-align:center;max-width:100%}
+  .msg:nth-child(4n+1){background:var(--yellow)} .msg:nth-child(4n+2){background:var(--salmon)}
+  .msg:nth-child(4n+3){background:var(--peach)}  .msg:nth-child(4n+4){background:var(--pink-soft)}
+  .msg .pct{font-family:'Raleway';font-weight:800;font-size:1.3em;color:var(--coral)}
+  .msg:nth-child(4n+2) .pct{color:#fff}
   .tables{flex:1;min-height:0;width:640px;margin-top:12px;display:flex;gap:16px;align-items:center;justify-content:center}
   .tables table{border-collapse:separate;border-spacing:0 var(--gap,5px);flex:1;max-width:640px}
   .tables th{border-radius:12px;font-weight:800;color:var(--ink);height:var(--hh,48px);font-size:var(--hf,19px)}
@@ -78,7 +144,33 @@
   .tables td.name{font-weight:700;padding:0 10px 0 16px;border-radius:10px 0 0 10px;background:var(--pink-soft);line-height:1.1}
   .tables tr:nth-child(even) td.name{background:var(--yellow-soft)}
   .tables td.price{font-family:'Montserrat';font-weight:700;text-align:center;border-radius:0 10px 10px 0;background:#fff;border:2px solid var(--line);border-left:0;white-space:nowrap}
-  .tables .placeholder{align-self:center;text-align:center;font-family:'Open Sans';color:#b9aca5;font-size:18px;line-height:1.5;border:2px dashed var(--line);border-radius:16px;padding:40px 50px}
+  .placeholder{align-self:center;text-align:center;font-family:'Open Sans';color:#b9aca5;font-size:18px;line-height:1.5;border:2px dashed var(--line);border-radius:16px;padding:40px 50px}
+
+  /* ---- combos en el flyer ---- */
+  .combos{flex:1;min-height:0;width:700px;margin-top:10px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--cg,30px) 18px}
+  .combo{--cc:var(--pink);--cs:var(--pink-soft);position:relative;width:var(--cw);height:var(--ch);border:3px solid var(--cc);border-radius:22px;background:#fff;padding:calc(var(--tf) * 1.3) 14px 12px;display:flex;flex-direction:column;gap:8px}
+  .combo.k1{--cc:var(--coral);--cs:#fde3d6} .combo.k2{--cc:var(--yellow);--cs:var(--yellow-soft)} .combo.k3{--cc:var(--peach);--cs:#feefd5}
+  .ctitle{position:absolute;top:calc(var(--tf) * -.85);left:50%;transform:translateX(-50%);background:var(--cc);border-radius:999px;padding:4px 26px;font-weight:800;font-size:var(--tf,22px);white-space:nowrap;text-transform:uppercase;letter-spacing:.5px;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+  .cbody{flex:1;min-height:0;display:flex;gap:14px;align-items:center}
+  .tile{position:relative;overflow:hidden;border-radius:18px;background:var(--cs,#fde6e5);flex:none}
+  .tile img{position:absolute}
+  .tile img.photo{inset:0;width:100%;height:100%;object-fit:cover}
+  .tile img.il{height:92%;bottom:-4%}
+  .tile img.il.L{left:-8%} .tile img.il.R{right:-8%}
+  .citems{list-style:none;flex:1;min-width:0;max-height:100%;overflow:hidden;font-weight:700;font-size:var(--cf,17px);line-height:1.2;display:flex;flex-direction:column;gap:.32em}
+  .citems li{position:relative;padding-left:.95em}
+  .citems li::before{content:"";position:absolute;left:0;top:.4em;width:.45em;height:.45em;border-radius:50%;background:var(--cc)}
+  .citems b{font-family:'Montserrat';font-weight:700;color:var(--coral)}
+  .cprice{display:flex;align-items:center;justify-content:center;gap:10px}
+  .cprice .new{font-family:'Montserrat';font-weight:700;font-size:var(--pf,32px);background:var(--cc);border-radius:14px;padding:1px 16px;line-height:1.25;white-space:nowrap}
+  .cprice .old{font-family:'Open Sans';font-size:calc(var(--pf) * .44);color:var(--muted);text-align:right;line-height:1.15}
+  .cprice .old s{display:block;font-family:'Montserrat';font-weight:600;font-size:1.15em}
+  .cprice .off{background:var(--coral);color:#fff;font-family:'Montserrat';font-weight:700;font-size:calc(var(--pf) * .42);border-radius:99px;padding:3px 10px;white-space:nowrap}
+  .combos.h .combo{flex-direction:row;align-items:center;padding:calc(var(--tf) * 1.1) 22px 12px 16px;gap:16px}
+  .combos.h .ctitle{left:28px;transform:none}
+  .combos.h .cbody{height:100%}
+  .combos.h .cprice{flex-direction:column;gap:6px;min-width:150px}
+  .combos.h .cprice .old{text-align:center}
 
   .info{display:flex;gap:12px;margin-top:12px;width:660px}
   .pill{flex:1;display:flex;align-items:center;gap:8px;height:46px;border-radius:12px;font-family:'Montserrat';font-weight:700;font-size:16px;padding:0 10px 0 8px;white-space:nowrap}
@@ -115,6 +207,11 @@
     <header>
       <h2>Armador de Flyers</h2>
       <div class="meta" id="meta">Cargando productos…</div>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-mode="lista" role="tab">Lista de precios</button>
+        <button class="tab" data-mode="combos" role="tab">Combos</button>
+      </div>
+      <div id="listTools">
       <input class="search" id="q" type="search" placeholder="Buscar producto…" autocomplete="off">
       <div class="row-actions">
         <button class="btn" id="selVisible">Marcar visibles</button>
@@ -124,9 +221,25 @@
       </div>
       <label class="chk-only"><input type="checkbox" id="onlySel"> Ver solo los elegidos</label>
       <div class="hint">Hacé clic en un nombre o precio para cambiarlo solo en el flyer (el CSV no se modifica). Si lo borrás, vuelve al original.</div>
+      </div>
     </header>
     <div class="list" id="list"></div>
+    <div class="combo-editor" id="comboEditor" hidden>
+      <div class="ce-help">Cada combo suma los precios de sus productos (con los precios editados de la lista) y les aplica el descuento. El precio se redondea a $100.</div>
+      <div id="comboList"></div>
+      <button class="add-combo" id="addCombo">+ Agregar combo</button>
+      <input type="file" id="photoFile" accept="image/*" hidden>
+    </div>
     <footer>
+      <details class="msgbox" id="msgbox">
+        <summary>Mensajes del flyer <span class="badge" id="msgCount"></span></summary>
+        <div id="msgList"></div>
+        <div class="msg-add">
+          <input id="msgNew" maxlength="80" placeholder="Ej: 10% de descuento pagando en efectivo">
+          <button class="btn" id="msgAdd">Agregar</button>
+        </div>
+        <div class="msg-note">Aparecen debajo del título. Cada pestaña tiene los suyos. Máximo 4.</div>
+      </details>
       <div class="count" id="count"></div>
       <div class="warn" id="warn"></div>
       <div class="exports">
@@ -168,10 +281,12 @@
             <svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#g)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#g)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#d62976"/></svg>
             @SomosTiendaAlma
           </div>
-          <h1>Lista de Precios</h1>
+          <h1 id="ftitle">Lista de Precios</h1>
           <div class="sub">Artículos de limpieza</div>
+          <div class="msgs" id="msgs"></div>
 
           <div class="tables" id="tables"></div>
+          <div class="combos" id="combos" hidden></div>
 
           <div class="info">
             <div class="pill h"><img src="img/calendar.png" alt="">Lun a Sab 9 a 13 y 16 a 20</div>
@@ -199,6 +314,18 @@ let products = [];          // [{name, price}]
 let selected = new Set();   // nombres elegidos
 let overrides = {};         // {nombre: precio editado}
 let names = {};             // {nombre: nombre editado para el flyer}
+const MODE_STORE = "armador-flyers-mode";
+let mode = (() => { try { return localStorage.getItem(MODE_STORE) === "combos" ? "combos" : "lista"; } catch { return "lista"; } })();
+const MSG_STORE = "armador-flyers-msgs", MAX_MSGS = 4;
+const msgStore = (() => {                       // mensajes separados por pestaña
+  try {
+    const d = JSON.parse(localStorage.getItem(MSG_STORE));
+    if (Array.isArray(d)) return { lista: d, combos: [] };          // formato anterior
+    if (d && typeof d === "object") return { lista: d.lista || [], combos: d.combos || [] };
+  } catch {}
+  return { lista: [], combos: [] };
+})();
+let messages = msgStore[mode];
 
 const $ = id => document.getElementById(id);
 const fmt = n => n > 0 ? "$" + n.toLocaleString("es-AR") : "";
@@ -253,7 +380,9 @@ const nameOf = p => names[p.name] ?? clean(p.name);        // nombre que se ve e
 
 function setProducts(list, source) {
   products = list;
+  pmap = new Map(products.map(p => [p.name, p]));
   restore();
+  renderComboEditor();
   $("meta").textContent = `${products.length} productos · ${source}`;
   renderList(); renderFlyer();
 }
@@ -275,8 +404,12 @@ function renderList() {
       <input class="p${ed ? " edited" : ""}" value="${fmt(priceOf(p))}" placeholder="$ —" title="${ed ? "Precio editado (CSV: " + fmt(p.price) + "). Borralo para volver al del CSV" : "Clic para editar el precio"}">
     </label>`;
   }).join("") : `<div class="empty">${products.length ? "No hay productos que coincidan." : "No se pudo leer <b>productos.csv</b>.<br>Abrí la app con <b>iniciar.bat</b> o usá “Abrir CSV…”."}</div>`;
-  const n = selected.size;
-  $("count").innerHTML = `<b>${n}</b> producto${n === 1 ? "" : "s"} en el flyer`;
+  updateCount();
+}
+function updateCount() {
+  const n = mode === "combos" ? combos.length : selected.size;
+  const w = mode === "combos" ? "combo" : "producto";
+  $("count").innerHTML = `<b>${n}</b> ${w}${n === 1 ? "" : "s"} en el flyer`;
 }
 $("list").addEventListener("change", e => {
   const it = e.target.closest(".item"); if (!it) return;
@@ -297,8 +430,7 @@ $("list").addEventListener("change", e => {
     e.target.value = fmt(priceOf(p));
     e.target.classList.toggle("edited", p.name in overrides);
   }
-  save(); renderFlyer();
-  $("count").innerHTML = `<b>${selected.size}</b> producto${selected.size === 1 ? "" : "s"} en el flyer`;
+  save(); renderFlyer(); updateCount();
 });
 const isField = t => t.classList.contains("p") || t.classList.contains("n");
 $("list").addEventListener("click", e => { if (isField(e.target)) e.preventDefault(); });
@@ -314,8 +446,58 @@ $("file").onchange = async e => {
   e.target.value = "";
 };
 
+/* ---------- mensajes ---------- */
+function saveMsgs() { msgStore[mode] = messages; try { localStorage.setItem(MSG_STORE, JSON.stringify(msgStore)); } catch {} }
+function renderMsgPanel() {
+  $("msgList").innerHTML = messages.map((m, i) => `<div class="msg-row" data-i="${i}">
+      <input value="${esc(m)}" maxlength="80">
+      <button class="icon-btn up" title="Subir"${i ? "" : " disabled"}>↑</button>
+      <button class="icon-btn del" title="Quitar">✕</button>
+    </div>`).join("");
+  $("msgCount").textContent = messages.length || "";
+  const full = messages.length >= MAX_MSGS;
+  $("msgNew").disabled = $("msgAdd").disabled = full;
+  $("msgNew").placeholder = full ? "Llegaste al máximo de 4 mensajes" : "Ej: 10% de descuento pagando en efectivo";
+}
+function renderMsgs() {
+  const box = $("msgs");
+  box.innerHTML = messages.map(m =>
+    `<div class="msg">${esc(m).replace(/(\d+(?:[.,]\d+)?\s?%(?:\s?OFF)?)/gi, '<span class="pct">$1</span>')}</div>`).join("");
+  box.style.setProperty("--mf", messages.length > 2 ? "16px" : "18px");
+}
+function msgsChanged() { saveMsgs(); renderMsgPanel(); renderMsgs(); renderFlyer(); }
+function addMsg() {
+  const t = $("msgNew").value.replace(/\s+/g, " ").trim();
+  if (!t || messages.length >= MAX_MSGS) return;
+  messages.push(t); $("msgNew").value = ""; msgsChanged(); $("msgNew").focus();
+}
+$("msgAdd").onclick = addMsg;
+$("msgNew").addEventListener("keydown", e => { if (e.key === "Enter") addMsg(); });
+$("msgList").addEventListener("click", e => {
+  const row = e.target.closest(".msg-row"); if (!row) return;
+  const i = +row.dataset.i;
+  if (e.target.classList.contains("del")) { messages.splice(i, 1); msgsChanged(); }
+  else if (e.target.classList.contains("up") && i > 0) { [messages[i - 1], messages[i]] = [messages[i], messages[i - 1]]; msgsChanged(); }
+});
+$("msgList").addEventListener("input", e => {          // edición en vivo
+  const row = e.target.closest(".msg-row"); if (!row || e.target.tagName !== "INPUT") return;
+  messages[+row.dataset.i] = e.target.value; saveMsgs(); renderMsgs(); renderFlyer();
+});
+$("msgList").addEventListener("change", e => {         // al terminar: si quedó vacío, se quita
+  const row = e.target.closest(".msg-row"); if (!row) return;
+  const i = +row.dataset.i, t = e.target.value.replace(/\s+/g, " ").trim();
+  if (t) messages[i] = t; else messages.splice(i, 1);
+  msgsChanged();
+});
+if (messages.length) $("msgbox").open = true;
+renderMsgPanel(); renderMsgs();
+
 /* ---------- flyer ---------- */
 function renderFlyer() {
+  $("warn").style.display = "none";
+  if (mode === "combos") renderCombos(); else renderTables();
+}
+function renderTables() {
   const box = $("tables"), warn = $("warn");
   const items = products.filter(p => selected.has(p.name));   // mismo orden que el CSV
   warn.style.display = "none";
@@ -355,6 +537,275 @@ function renderFlyer() {
   while (box.scrollHeight > avail + 1 && guard++ < 20) { f *= .94; box.style.setProperty("--fs", f + "px"); }
 }
 
+/* ---------- combos ---------- */
+const COMBO_STORE = "armador-flyers-combos", MAX_COMBOS = 6;
+// pares de ilustraciones de Alma: [recortada a la derecha, recortada a la izquierda]
+// (van pegadas a los bordes del recuadro para que no se note el recorte)
+const PAIRS = [["spray_pink", "bottle_pump_pink"], ["bottle_orange", "spray_yellow"], ["sponge_pink", "pump_orange"], ["spray_pink", "sponge_yellow"]];
+const SOFT = ["#fde6e5", "#fde3d6", "#fdf8dc", "#feefd5"];
+let pmap = new Map();
+let combos = (() => { try { return JSON.parse(localStorage.getItem(COMBO_STORE)) || []; } catch { return []; } })();
+
+function saveCombos() {
+  try { localStorage.setItem(COMBO_STORE, JSON.stringify(combos)); return true; }
+  catch {
+    const w = $("warn"); w.textContent = "No se pudo guardar en el navegador (memoria llena). Probá con fotos más livianas o quitá alguna.";
+    w.style.display = "block"; return false;
+  }
+}
+const itemPrice = it => it.name && pmap.has(it.name) ? priceOf(pmap.get(it.name)) : 0;
+const comboSum = c => c.items.reduce((s, it) => s + itemPrice(it) * it.qty, 0);
+const comboPrice = c => Math.round(comboSum(c) * (1 - (c.disc || 0) / 100) / 100) * 100;
+// nombre en el flyer: el editado en el combo > texto libre > el de la lista (con sus ediciones) > el del CSV
+const baseLabel = it => it.text ?? (pmap.has(it.name) ? nameOf(pmap.get(it.name)) : clean(it.name));
+const itemLabel = it => it.label ?? baseLabel(it);
+function tileHTML(c, k) {
+  if (c.photo) return `<div class="tile"><img class="photo" src="${c.photo}" alt=""></div>`;
+  const [r, l] = PAIRS[(c.illus ?? k) % PAIRS.length];
+  return `<div class="tile"><img class="il L" src="img/${l}.png" alt=""><img class="il R" src="img/${r}.png" alt=""></div>`;
+}
+
+/* --- editor (panel) --- */
+function renderComboEditor() {
+  $("comboList").innerHTML = combos.map((c, i) => {
+    const sel = (c.illus ?? i) % PAIRS.length;
+    return `<div class="ce" data-i="${i}">
+      <div class="ce-head">
+        <input class="ce-title" value="${esc(c.title)}" maxlength="28" title="Título del combo">
+        <button class="icon-btn up" title="Subir"${i ? "" : " disabled"}>↑</button>
+        <button class="icon-btn del" title="Eliminar combo">✕</button>
+      </div>
+      <div class="ce-img" style="--cs:${SOFT[i % 4]}">
+        ${tileHTML(c, i)}
+        <div class="acts">
+          <div><button class="btn sm upload">${c.photo ? "Cambiar foto" : "Subir foto"}</button>${c.photo ? ` <button class="btn sm nophoto">Quitar foto</button>` : ""}</div>
+          ${c.photo ? "" : `<div class="illus-pick" title="Ilustración">${PAIRS.map((_, j) =>
+            tileHTML({ illus: j }, 0).replace('class="tile"', `class="tile${j === sel ? " on" : ""}" data-j="${j}"`)).join("")}</div>`}
+        </div>
+      </div>
+      <div class="ce-items">${c.items.length ? c.items.map((it, j) => {
+        const miss = it.name && !pmap.has(it.name);
+        return `<div class="ci" data-j="${j}">
+          <input type="number" class="qty" min="1" max="99" value="${it.qty}" title="Cantidad">
+          <input class="nm${it.text ? " free" : miss ? " missing" : it.label ? " edited" : ""}" value="${esc(itemLabel(it))}" placeholder="${esc(baseLabel(it))}"
+            title="${it.text ? "Texto libre (no suma al precio). Clic para editarlo" : miss ? "No está en el CSV actual" : it.label ? "Nombre en este combo (CSV: " + esc(it.name) + "). Borralo para volver al original" : "Clic para cambiar el nombre en este combo (CSV: " + esc(it.name) + ")"}">
+          <span class="sub">${it.text ? "texto" : fmt(itemPrice(it) * it.qty) || "$0"}</span>
+          <button class="rm" title="Quitar">✕</button>
+        </div>`; }).join("") : `<div class="ce-empty">Todavía no tiene productos</div>`}</div>
+      <div class="ce-add">
+        <input class="ce-search" placeholder="+ Agregar producto (buscar en el CSV)…" autocomplete="off">
+        <div class="sugg"></div>
+      </div>
+      <div class="ce-sum">
+        <span class="sum">Suma ${fmt(comboSum(c)) || "$0"}</span> · Descuento
+        <input type="number" class="disc" min="0" max="90" value="${c.disc ?? 0}">%
+        <span class="final">${fmt(comboPrice(c)) || "$0"}</span>
+      </div>
+    </div>`;
+  }).join("");
+  $("addCombo").disabled = combos.length >= MAX_COMBOS;
+  $("addCombo").textContent = combos.length >= MAX_COMBOS ? "Máximo 6 combos por flyer" : "+ Agregar combo";
+  updateCount();
+}
+function refreshSummary(i) {                     // actualiza números sin re-dibujar (no pierde el foco)
+  const c = combos[i], el = document.querySelector(`.ce[data-i="${i}"]`); if (!el) return;
+  el.querySelectorAll(".ci").forEach(r => { const it = c.items[+r.dataset.j]; if (!it.text) r.querySelector(".sub").textContent = fmt(itemPrice(it) * it.qty) || "$0"; });
+  el.querySelector(".sum").textContent = `Suma ${fmt(comboSum(c)) || "$0"}`;
+  el.querySelector(".final").textContent = fmt(comboPrice(c)) || "$0";
+}
+function combosChanged(redraw = true) { saveCombos(); if (redraw) renderComboEditor(); renderFlyer(); }
+
+$("addCombo").onclick = () => {
+  if (combos.length >= MAX_COMBOS) return;
+  combos.push({ title: `Combo ${combos.length + 1}`, items: [], disc: 10, photo: null, illus: null });
+  combosChanged();
+  const last = document.querySelector(".ce:last-child .ce-search"); if (last) { last.scrollIntoView({ block: "center" }); last.focus(); }
+};
+
+function suggestions(q) {
+  q = norm(q.trim()); if (!q) return [];
+  const ws = q.split(/\s+/);
+  // puntaje por palabra: igual a una palabra del nombre (3) > empieza igual (2) > aparece dentro (1)
+  // así "5lt" prefiere "Lavandina 5lt" antes que "Suavizante 2.5lt"
+  const scored = [];
+  products.forEach((p, idx) => {
+    const full = norm(p.name + " " + (names[p.name] || "")), toks = full.split(/[\s()*]+/).filter(Boolean);
+    let score = 0;
+    for (const w of ws) {
+      const sc = toks.includes(w) ? 3 : toks.some(t => t.startsWith(w)) ? 2 : full.includes(w) ? 1 : 0;
+      if (!sc) return; score += sc;
+    }
+    scored.push({ p, score, idx });
+  });
+  return scored.sort((a, b) => b.score - a.score || a.idx - b.idx).slice(0, 8).map(x => x.p);
+}
+function showSugg(input) {
+  const box = input.nextElementSibling, q = input.value.trim();
+  const list = suggestions(q);
+  box.innerHTML = list.map((p, k) => `<div data-name="${esc(p.name)}"${k ? "" : ' class="act"'}><span>${esc(p.name)}</span><span>${fmt(priceOf(p))}</span></div>`).join("") +
+    (q ? `<div class="free${list.length ? "" : " act"}" data-text="${esc(q)}"><span>Agregar como texto: “${esc(q)}”</span><span>sin precio</span></div>` : "");
+}
+function addItem(i, item) {
+  const c = combos[i];
+  const same = item.name ? c.items.find(it => it.name === item.name) : null;
+  if (same) same.qty++; else c.items.push({ ...item, qty: 1 });
+  combosChanged();
+  const inp = document.querySelector(`.ce[data-i="${i}"] .ce-search`); if (inp) inp.focus();
+}
+function pickSugg(i, div) {
+  if (div.dataset.name) addItem(i, { name: div.dataset.name });
+  else if (div.dataset.text) addItem(i, { text: div.dataset.text });
+}
+
+const CL = $("comboList");
+CL.addEventListener("input", e => {
+  const ce = e.target.closest(".ce"); if (!ce) return;
+  const i = +ce.dataset.i, c = combos[i], t = e.target;
+  if (t.classList.contains("ce-title")) { c.title = t.value; combosChanged(false); }
+  else if (t.classList.contains("nm")) {           // nombre del producto en el combo (en vivo)
+    const it = c.items[+t.closest(".ci").dataset.j], v = t.value.replace(/\s+/g, " ");
+    if (it.text != null) { if (v.trim()) it.text = v; }
+    else if (v.trim()) it.label = v; else delete it.label;
+    combosChanged(false);
+  }
+  else if (t.classList.contains("qty")) {
+    const v = Math.max(1, Math.min(99, parseInt(t.value) || 1));
+    c.items[+t.closest(".ci").dataset.j].qty = v; refreshSummary(i); combosChanged(false);
+  }
+  else if (t.classList.contains("disc")) {
+    c.disc = Math.max(0, Math.min(90, parseInt(t.value) || 0)); refreshSummary(i); combosChanged(false);
+  }
+  else if (t.classList.contains("ce-search")) showSugg(t);
+});
+CL.addEventListener("change", e => {
+  const ce = e.target.closest(".ce"); if (!ce) return;
+  const i = +ce.dataset.i, t = e.target;
+  if (t.classList.contains("ce-title") && !t.value.trim()) { combos[i].title = `Combo ${i + 1}`; t.value = combos[i].title; combosChanged(false); }
+  if (t.classList.contains("nm")) {                // al terminar: normalizar / volver al original
+    const it = combos[i].items[+t.closest(".ci").dataset.j], v = t.value.replace(/\s+/g, " ").trim();
+    if (it.text != null && !v) { combos[i].items.splice(+t.closest(".ci").dataset.j, 1); combosChanged(); return; }
+    if (it.text != null) it.text = v;
+    else if (!v || v === baseLabel(it) || v === it.name) delete it.label; else it.label = v;
+    t.value = itemLabel(it);                         // actualizar en el lugar (no se pierde el foco del siguiente campo)
+    if (it.text == null) {
+      t.classList.toggle("edited", !!it.label);
+      t.title = it.label ? `Nombre en este combo (CSV: ${it.name}). Borralo para volver al original` : `Clic para cambiar el nombre en este combo (CSV: ${it.name})`;
+    }
+    combosChanged(false);
+  }
+  if (t.classList.contains("qty") || t.classList.contains("disc")) {      // normaliza lo escrito
+    if (t.classList.contains("qty")) t.value = combos[i].items[+t.closest(".ci").dataset.j].qty; else t.value = combos[i].disc;
+  }
+});
+CL.addEventListener("keydown", e => {
+  const t = e.target;
+  if (t.classList.contains("ce-search")) {
+    const box = t.nextElementSibling, opts = [...box.children], k = opts.findIndex(o => o.classList.contains("act"));
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault(); if (!opts.length) return;
+      const n = (k + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+      opts.forEach((o, x) => o.classList.toggle("act", x === n)); opts[n].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") { e.preventDefault(); if (opts[k]) pickSugg(+t.closest(".ce").dataset.i, opts[k]); }
+    else if (e.key === "Escape") { t.value = ""; box.innerHTML = ""; }
+  } else if (e.key === "Enter" && t.tagName === "INPUT") t.blur();
+});
+CL.addEventListener("focusout", e => {
+  if (e.target.classList.contains("ce-search")) { const box = e.target.nextElementSibling; setTimeout(() => { box.innerHTML = ""; }, 150); }
+});
+CL.addEventListener("mousedown", e => {          // mousedown: antes de que el buscador pierda el foco
+  const div = e.target.closest(".sugg > div"); if (!div) return;
+  e.preventDefault(); pickSugg(+div.closest(".ce").dataset.i, div);
+});
+CL.addEventListener("click", e => {
+  const ce = e.target.closest(".ce"); if (!ce) return;
+  const i = +ce.dataset.i, c = combos[i], t = e.target;
+  if (t.closest(".del")) { combos.splice(i, 1); combosChanged(); }
+  else if (t.closest(".up") && i > 0) { [combos[i - 1], combos[i]] = [combos[i], combos[i - 1]]; combosChanged(); }
+  else if (t.closest(".rm")) { c.items.splice(+t.closest(".ci").dataset.j, 1); combosChanged(); }
+  else if (t.closest(".upload")) { $("photoFile").dataset.i = i; $("photoFile").click(); }
+  else if (t.closest(".nophoto")) { c.photo = null; combosChanged(); }
+  else if (t.closest(".illus-pick .tile")) { c.illus = +t.closest(".tile").dataset.j; combosChanged(); }
+});
+function compressPhoto(file) {                   // máx. 700 px, JPEG: liviano para guardar en el navegador
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 700 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+      const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(img.src);
+      res(cv.toDataURL("image/jpeg", .85));
+    };
+    img.onerror = rej; img.src = URL.createObjectURL(file);
+  });
+}
+$("photoFile").onchange = async e => {
+  const f = e.target.files[0], i = +e.target.dataset.i; e.target.value = "";
+  if (!f || !combos[i]) return;
+  try {
+    const prev = combos[i].photo;
+    combos[i].photo = await compressPhoto(f);
+    if (!saveCombos()) { combos[i].photo = prev; return; }
+    renderComboEditor(); renderFlyer();
+  } catch { alert("No se pudo leer la imagen."); }
+};
+
+/* --- combos en el flyer --- */
+function renderCombos() {
+  const box = $("combos"), n = combos.length;
+  box.className = "combos"; box.style.cssText = "";
+  if (!n) { box.innerHTML = `<div class="placeholder">Agregá combos desde el panel<br>para armar el flyer</div>`; return; }
+  box.innerHTML = "";
+  // 1 combo: tarjeta grande vertical · 2-3: tarjetas horizontales apiladas · 4-6: grilla de 2 columnas
+  const H = box.clientHeight - 18, W = 700, cols = n <= 3 ? 1 : 2, rows = Math.ceil(n / cols), gap = 30;
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  let ch, cw, v;
+  if (n === 1) {
+    ch = Math.min(470, H); cw = 580;
+    v = { iw: cw * .42, cf: cl(ch * .055, 15, 24), pf: cl(ch * .11, 30, 54), tf: 26 };
+  } else if (cols === 1) {
+    ch = Math.min(290, (H - gap * (rows - 1)) / rows); cw = W - 20;
+    v = { iw: Math.min(ch - 40, 240), cf: cl(ch * .13, 14, 24), pf: cl(ch * .2, 26, 48), tf: cl(ch * .11, 17, 26) };
+    box.classList.add("h");
+  } else {
+    ch = Math.min(380, (H - gap * (rows - 1)) / rows); cw = (W - 18) / 2;
+    v = { iw: cw * .42, cf: cl(ch * .085, 12, 18), pf: cl(ch * .14, 22, 36), tf: cl(ch * .095, 15, 22) };
+  }
+  box.style.cssText = `--cw:${cw}px;--ch:${ch}px;--cg:${gap}px;--cf:${v.cf}px;--pf:${v.pf}px;--tf:${v.tf}px`;
+  box.innerHTML = combos.map((c, i) => {
+    const sum = comboSum(c), price = comboPrice(c), d = c.disc || 0, deal = d > 0 && sum > 0;
+    return `<div class="combo k${i % 4}">
+      <div class="ctitle">${esc(c.title)}</div>
+      <div class="cbody">${tileHTML(c, i)}
+        <ul class="citems">${c.items.map(it => `<li><b>${it.qty}×</b> ${esc(itemLabel(it))}</li>`).join("")}</ul>
+      </div>
+      <div class="cprice">${deal ? `<span class="old">Antes<s>${fmt(sum)}</s></span>` : ""}<span class="new">${fmt(price) || "$ —"}</span>${deal ? `<span class="off">-${d}%</span>` : ""}</div>
+    </div>`;
+  }).join("");
+  box.querySelectorAll(".combo").forEach(card => {
+    const body = card.querySelector(".cbody"), tile = body.querySelector(".tile"), ul = body.querySelector(".citems");
+    const s = Math.min(v.iw, body.clientHeight); tile.style.width = tile.style.height = s + "px";
+    let f = v.cf, g = 0;                         // si la lista no entra, achicar la letra de ese combo
+    while ((ul.scrollHeight > ul.clientHeight + 1 || ul.scrollWidth > ul.clientWidth + 1) && f > 9 && g++ < 30) { f *= .93; ul.style.fontSize = f + "px"; }
+  });
+}
+
+/* ---------- pestañas ---------- */
+function setMode(m) {
+  mode = m; try { localStorage.setItem(MODE_STORE, m); } catch {}
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.mode === m));
+  const lista = m === "lista";
+  $("listTools").hidden = $("list").hidden = $("tables").hidden = !lista;
+  $("comboEditor").hidden = $("combos").hidden = lista;
+  $("ftitle").textContent = lista ? "Lista de Precios" : "Combos";
+  messages = msgStore[m]; renderMsgPanel(); renderMsgs();
+  $("msgbox").open = messages.length > 0;
+  if (!lista) renderComboEditor();
+  updateCount(); renderFlyer();
+}
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => setMode(t.dataset.mode));
+
 /* ---------- escala de la vista previa ---------- */
 function fitPreview() {
   const st = $("stage"), pad = 40;
@@ -374,12 +825,13 @@ $("png").onclick = async () => {
     await document.fonts.ready;
     const canvas = await html2canvas($("flyer"), { scale: 3, backgroundColor: "#fff", useCORS: true });
     const a = document.createElement("a");
-    a.download = "Lista_de_Precios.png"; a.href = canvas.toDataURL("image/png"); a.click();
+    a.download = mode === "combos" ? "Combos.png" : "Lista_de_Precios.png"; a.href = canvas.toDataURL("image/png"); a.click();
   } finally { sc.style.transform = t; btn.disabled = false; btn.textContent = "Descargar PNG"; }
 };
 
 /* ---------- inicio ---------- */
 fitPreview();
+setMode(mode);
 document.fonts.ready.then(renderFlyer);
 fetch(CSV_URL, { cache: "no-store" })
   .then(r => { if (!r.ok) throw 0; return r.text(); })

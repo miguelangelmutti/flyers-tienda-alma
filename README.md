@@ -1,16 +1,29 @@
 # Armador de Flyers — Tienda Alma
 
-Web app para armar el flyer **"Lista de Precios"** de Alma Boutique de Limpieza: elegís los productos de una lista, el flyer se actualiza en vivo y lo exportás como PNG o PDF listo para imprimir o compartir.
+Web app para armar los flyers de Alma Boutique de Limpieza: **Lista de Precios** y **Combos**. Elegís los productos de una lista, el flyer se actualiza en vivo y lo exportás como PNG o PDF listo para imprimir o compartir.
 
 ## Características
+
+### Pestaña "Lista de precios"
 
 - **Lee los productos de un CSV** (`app/productos.csv`), editable con Excel.
 - **Búsqueda** sin importar tildes ni mayúsculas (`jabon manos 1lt`).
 - **Agregar / quitar productos** del flyer con un clic; "Marcar visibles" agrega todos los resultados de la búsqueda.
 - **Editar nombre y precio solo en el flyer**: hacé clic sobre el nombre o el precio en la lista. El CSV no se modifica; si borrás el valor, vuelve al original. Lo editado se marca en naranja.
+- **Mensajes promocionales** (hasta 4) entre el título y la lista, por ejemplo "10% de descuento pagando en efectivo". Se agregan, editan, reordenan y quitan desde "Mensajes del flyer"; los porcentajes se resaltan solos.
 - **Diseño que se ajusta solo**: una tabla grande con pocos productos, dos columnas cuando son muchos, y aviso si ya no entran en una hoja (~40).
 - **Exportar** a PNG en alta resolución o a PDF (A4) desde el diálogo de impresión.
 - **Recuerda** la selección y las ediciones en el navegador (localStorage).
+
+### Pestaña "Combos"
+
+- **De 1 a 6 combos por flyer**; el diseño se acomoda solo (tarjeta grande, tarjetas apiladas o grilla de 2 columnas).
+- **Productos del CSV con cantidad**: buscador con sugerencias (↑ ↓ Enter). También se pueden agregar líneas de **texto libre** (no suman al precio).
+- **Precio automático**: suma de los productos (usando los precios editados en la lista) menos el **% de descuento** del combo, redondeado a $100. En el flyer se muestra "Antes $X" tachado y el badge "-N%".
+- **Imagen**: subí una foto del combo (se comprime y se guarda en el navegador) o elegí una de las ilustraciones de Alma.
+- **Editar el nombre de cada producto solo en ese combo** (clic sobre el nombre; si lo borrás, vuelve al original). Por defecto usa el nombre de la lista, con sus ediciones.
+- Título editable, reordenar (↑) y eliminar combos.
+- Los **mensajes del flyer** son independientes en cada pestaña.
 
 ## Uso
 
