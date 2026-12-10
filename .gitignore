@@ -1,0 +1,14 @@
+# Datos privados / de terceros (no versionar)
+Productos.pdf
+Productos.jpeg
+Flyer.pdf
+
+# Exportaciones generadas
+Lista_de_Precios*.pdf
+Lista_de_Precios*.png
+*.zip
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

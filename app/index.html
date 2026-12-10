@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armador de Flyers</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --ink:#2b2b2b; --muted:#6f6a66;
+    --pink:#f59b9a; --coral:#f58751; --yellow:#f7e686; --peach:#fac670; --salmon:#f8a895;
+    --pink-soft:#fde6e5; --yellow-soft:#fdf8dc; --line:#f6cfcc; --bg:#faf6f3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Open Sans',sans-serif;height:100vh;overflow:hidden}
+  .app{display:grid;grid-template-columns:400px 1fr;height:100vh}
+
+  /* ---------- panel ---------- */
+  .panel{background:#fff;border-right:1px solid #eee3dd;display:flex;flex-direction:column;min-height:0}
+  .panel header{padding:18px 18px 12px;border-bottom:1px solid #f1e8e3}
+  .panel h2{font-family:'Raleway';font-weight:800;font-size:20px}
+  .panel .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .search{width:100%;margin-top:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;outline:none}
+  .search:focus{border-color:var(--pink)}
+  .row-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .btn{border:0;border-radius:9px;padding:8px 12px;font:600 13px 'Open Sans';cursor:pointer;background:#f4eeea;color:var(--ink)}
+  .btn:hover{filter:brightness(.96)}
+  .btn.primary{background:var(--coral);color:#fff}
+  .btn.pink{background:var(--pink);color:var(--ink)}
+  .chk-only{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:10px;color:var(--muted);cursor:pointer}
+
+  .list{flex:1;overflow:auto;padding:6px 10px 10px}
+  .item{display:grid;grid-template-columns:22px 1fr 92px;align-items:center;gap:6px;padding:3px 8px;border-radius:9px;cursor:pointer}
+  .item:hover{background:#fbf3ef}
+  .item.on{background:var(--pink-soft)}
+  .item input[type=checkbox]{width:17px;height:17px;accent-color:var(--coral);cursor:pointer}
+  .item .n{width:100%;min-width:0;padding:5px 7px;border:1.5px solid transparent;border-radius:7px;font:13.5px 'Open Sans';line-height:1.25;background:transparent;color:var(--ink);text-overflow:ellipsis}
+  .item .n:hover,.item .n:focus{border-color:var(--line);background:#fff;outline:none}
+  .item .n.edited{color:var(--coral);font-weight:600}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  .item .p{width:92px;padding:5px 7px;border:1.5px solid transparent;border-radius:7px;font:600 13px 'Montserrat';text-align:right;background:transparent;color:var(--ink)}
+  .item .p:hover,.item .p:focus{border-color:var(--line);background:#fff;outline:none}
+  .item .p.edited{color:var(--coral)}
+  .empty{padding:30px 14px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+
+  .panel footer{border-top:1px solid #f1e8e3;padding:12px 18px;display:flex;flex-direction:column;gap:8px}
+  .count{font-size:13px;color:var(--muted)}
+  .count b{color:var(--ink)}
+  .warn{font-size:12.5px;color:#b5482b;background:#fdece5;border-radius:8px;padding:7px 9px;display:none}
+  .exports{display:flex;gap:8px}
+  .exports .btn{flex:1;padding:10px}
+
+  /* ---------- preview ---------- */
+  .stage{display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:0;padding:20px}
+  .scaler{transform-origin:center center;box-shadow:0 8px 40px rgba(120,80,60,.18)}
+
+  /* ---------- FLYER (A4 = 794 x 1123 px) ---------- */
+  .page{position:relative;width:794px;height:1123px;overflow:hidden;background:#fff;color:var(--ink);font-family:'Raleway',sans-serif;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+  .deco{position:absolute;pointer-events:none}
+  .leaf{opacity:.22;width:72px}
+  .content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;height:100%;padding:18px 0 22px}
+  .logo{width:150px;height:150px;mix-blend-mode:multiply}
+  .ig{display:flex;align-items:center;gap:8px;font-family:'Open Sans';font-size:21px}
+  .ig svg{width:26px;height:26px}
+  .page h1{font-weight:800;font-size:46px;margin-top:8px;line-height:1}
+  .sub{font-family:'Open Sans';font-size:15px;letter-spacing:2px;margin-top:4px;text-transform:uppercase}
+
+  .tables{flex:1;min-height:0;width:640px;margin-top:12px;display:flex;gap:16px;align-items:center;justify-content:center}
+  .tables table{border-collapse:separate;border-spacing:0 var(--gap,5px);flex:1;max-width:640px}
+  .tables th{border-radius:12px;font-weight:800;color:var(--ink);height:var(--hh,48px);font-size:var(--hf,19px)}
+  .tables th.p{background:var(--pink);text-align:left;padding-left:18px}
+  .tables th.c{background:var(--coral);width:var(--pw,190px)}
+  .tables th.p{border-top-right-radius:0;border-bottom-right-radius:0}
+  .tables th.c{border-top-left-radius:0;border-bottom-left-radius:0}
+  .tables td{height:var(--rh,46px);font-size:var(--fs,20px)}
+  .tables td.name{font-weight:700;padding:0 10px 0 16px;border-radius:10px 0 0 10px;background:var(--pink-soft);line-height:1.1}
+  .tables tr:nth-child(even) td.name{background:var(--yellow-soft)}
+  .tables td.price{font-family:'Montserrat';font-weight:700;text-align:center;border-radius:0 10px 10px 0;background:#fff;border:2px solid var(--line);border-left:0;white-space:nowrap}
+  .tables .placeholder{align-self:center;text-align:center;font-family:'Open Sans';color:#b9aca5;font-size:18px;line-height:1.5;border:2px dashed var(--line);border-radius:16px;padding:40px 50px}
+
+  .info{display:flex;gap:12px;margin-top:12px;width:660px}
+  .pill{flex:1;display:flex;align-items:center;gap:8px;height:46px;border-radius:12px;font-family:'Montserrat';font-weight:700;font-size:16px;padding:0 10px 0 8px;white-space:nowrap}
+  .pill img{height:36px}
+  .pill.h{background:var(--salmon)} .pill.a{background:var(--peach)}
+  .tag{font-family:'Open Sans';font-size:17px;margin-top:9px}
+  .contact{display:flex;align-items:center;justify-content:space-between;width:540px;margin-top:9px;border:5px solid #fbe3e3;border-radius:26px;padding:8px 18px 8px 34px}
+  .contact .t{font-weight:800;font-size:30px;line-height:1.02;text-align:center}
+  .contact .wa{display:flex;align-items:center;gap:10px;margin-top:6px;font-family:'Montserrat';font-weight:700;font-size:28px}
+  .contact .wa img{height:36px}
+  .contact .qr{height:118px}
+
+  /* ---------- imprimir: solo el flyer ---------- */
+  @page{size:210mm 297mm;margin:0}
+  @media print{
+    html,body{height:auto;overflow:visible;background:#fff}
+    .panel{display:none}
+    .app{display:block;height:auto}
+    .stage{padding:0;display:block}
+    .scaler{transform:none!important;box-shadow:none}
+    .page{width:210mm;height:296.5mm}
+  }
+  @media (max-width:900px){
+    body{overflow:auto;height:auto}
+    .app{grid-template-columns:1fr;height:auto}
+    .panel{max-height:70vh}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ================= PANEL ================= -->
+  <aside class="panel">
+    <header>
+      <h2>Armador de Flyers</h2>
+      <div class="meta" id="meta">Cargando productos…</div>
+      <input class="search" id="q" type="search" placeholder="Buscar producto…" autocomplete="off">
+      <div class="row-actions">
+        <button class="btn" id="selVisible">Marcar visibles</button>
+        <button class="btn" id="clearAll">Quitar todos</button>
+        <button class="btn" id="loadCsv" title="Cargar otro archivo CSV">Abrir CSV…</button>
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+      </div>
+      <label class="chk-only"><input type="checkbox" id="onlySel"> Ver solo los elegidos</label>
+      <div class="hint">Hacé clic en un nombre o precio para cambiarlo solo en el flyer (el CSV no se modifica). Si lo borrás, vuelve al original.</div>
+    </header>
+    <div class="list" id="list"></div>
+    <footer>
+      <div class="count" id="count"></div>
+      <div class="warn" id="warn"></div>
+      <div class="exports">
+        <button class="btn pink" id="png">Descargar PNG</button>
+        <button class="btn primary" id="pdf">Imprimir / PDF</button>
+      </div>
+    </footer>
+  </aside>
+
+  <!-- ================= PREVIEW ================= -->
+  <main class="stage" id="stage">
+    <div class="scaler" id="scaler">
+      <div class="page" id="flyer">
+        <img class="deco" src="img/bottle_pump_pink.png" style="left:-38px;top:20px;width:150px;transform:rotate(-14deg)">
+        <img class="deco" src="img/pump_orange.png" style="right:-4px;top:30px;width:120px;transform:scaleX(-1)">
+        <img class="deco" src="img/sponge_yellow_r.png" style="right:-52px;top:420px;width:110px">
+        <img class="deco" src="img/sponge_pink.png" style="left:0;top:640px;width:90px;transform:scaleX(-1)">
+        <img class="deco" src="img/spray_pink.png" style="right:-20px;bottom:20px;width:90px">
+        <img class="deco" src="img/sponge_yellow.png" style="left:-26px;bottom:44px;width:80px;transform:rotate(20deg)">
+        <img class="deco leaf" src="img/leaf.png" style="left:170px;top:-10px;transform:rotate(-30deg)">
+        <img class="deco leaf" src="img/leaf.png" style="left:560px;top:-14px;transform:rotate(200deg)">
+        <img class="deco leaf" src="img/leaf.png" style="left:-10px;top:300px;transform:rotate(60deg)">
+        <img class="deco leaf" src="img/leaf.png" style="right:-14px;top:300px;transform:rotate(120deg)">
+        <img class="deco leaf" src="img/leaf.png" style="right:-20px;top:620px;transform:rotate(100deg)">
+        <img class="deco leaf" src="img/leaf.png" style="left:-16px;top:900px;transform:rotate(70deg)">
+        <img class="deco leaf" src="img/leaf.png" style="left:360px;bottom:-26px;transform:rotate(-60deg)">
+        <img class="deco leaf" src="img/leaf.png" style="right:96px;bottom:-30px;transform:rotate(-120deg)">
+        <img class="deco" src="img/spark_orange.png" style="left:176px;top:110px;width:38px">
+        <img class="deco" src="img/spark_gold.png" style="left:142px;top:170px;width:24px">
+        <img class="deco" src="img/spark_bubble.png" style="left:560px;top:120px;width:50px">
+        <img class="deco" src="img/spark_gold.png" style="left:612px;top:196px;width:24px">
+        <img class="deco" src="img/spark_orange.png" style="left:52px;top:560px;width:30px">
+        <img class="deco" src="img/spark_gold.png" style="right:44px;top:780px;width:26px">
+        <img class="deco" src="img/spark_orange.png" style="left:70px;top:860px;width:30px">
+
+        <div class="content">
+          <img class="logo" src="img/logo.png" alt="Alma Boutique de Limpieza">
+          <div class="ig">
+            <svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#g)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#g)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#d62976"/></svg>
+            @SomosTiendaAlma
+          </div>
+          <h1>Lista de Precios</h1>
+          <div class="sub">Artículos de limpieza</div>
+
+          <div class="tables" id="tables"></div>
+
+          <div class="info">
+            <div class="pill h"><img src="img/calendar.png" alt="">Lun a Sab 9 a 13 y 16 a 20</div>
+            <div class="pill a"><img src="img/map.png" alt="">Ituzaingó 2546 - Lanús Este</div>
+          </div>
+          <div class="tag">RECARGAMOS BIDONES Y HACEMOS ENVIOS</div>
+          <div class="contact">
+            <div>
+              <div class="t">Hacé tu<br>pedido acá</div>
+              <div class="wa"><img src="img/whatsapp.png" alt="">11-6832-9542</div>
+            </div>
+            <img class="qr" src="img/qr.png" alt="QR">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const CSV_URL = "productos.csv";
+const STORE = "armador-flyers-v1";   // recuerda selección y precios editados en este navegador
+
+let products = [];          // [{name, price}]
+let selected = new Set();   // nombres elegidos
+let overrides = {};         // {nombre: precio editado}
+let names = {};             // {nombre: nombre editado para el flyer}
+
+const $ = id => document.getElementById(id);
+const fmt = n => n > 0 ? "$" + n.toLocaleString("es-AR") : "";
+const clean = s => s.replace(/\*/g, "").replace(/\s{2,}/g, " ").trim();   // "*Floral*" -> "Floral" en el flyer
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- CSV ---------- */
+function parseCSV(text) {
+  text = text.replace(/^﻿/, "");
+  const first = text.split(/\r?\n/)[0];
+  const delim = (first.match(/;/g) || []).length >= (first.match(/,/g) || []).length ? ";" : ",";
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === delim) { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  let iName = head.findIndex(h => h.includes("nombre")), iPrice = head.findIndex(h => h.includes("precio"));
+  if (iName < 0) iName = 0; if (iPrice < 0) iPrice = 1;
+  return rows.filter(r => (r[iName] || "").trim())
+             .map(r => ({ name: r[iName].trim(), price: parsePrice(r[iPrice]) }));
+}
+function parsePrice(s) {
+  s = String(s ?? "").replace(/[$\s]/g, "");
+  if (!s) return 0;
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");      // 2.600,00
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");     // 2.600
+  const n = Math.round(parseFloat(s));
+  return isNaN(n) ? 0 : n;
+}
+
+/* ---------- estado ---------- */
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify({ sel: [...selected], ov: overrides, nm: names })); } catch {}
+}
+function restore() {
+  try {
+    const d = JSON.parse(localStorage.getItem(STORE) || "{}");
+    const known = new Set(products.map(p => p.name));
+    selected = new Set((d.sel || []).filter(n => known.has(n)));
+    overrides = Object.fromEntries(Object.entries(d.ov || {}).filter(([n]) => known.has(n)));
+    names = Object.fromEntries(Object.entries(d.nm || {}).filter(([n]) => known.has(n)));
+  } catch {}
+}
+const priceOf = p => overrides[p.name] ?? p.price;
+const nameOf = p => names[p.name] ?? clean(p.name);        // nombre que se ve en el flyer
+
+function setProducts(list, source) {
+  products = list;
+  restore();
+  $("meta").textContent = `${products.length} productos · ${source}`;
+  renderList(); renderFlyer();
+}
+
+/* ---------- lista ---------- */
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function visible() {
+  const q = norm($("q").value.trim());
+  return products.filter(p => (!q || q.split(/\s+/).every(w => norm(p.name + " " + (names[p.name] || "")).includes(w)))
+                           && (!$("onlySel").checked || selected.has(p.name)));
+}
+function renderList() {
+  const v = visible();
+  $("list").innerHTML = v.length ? v.map(p => {
+    const i = products.indexOf(p), on = selected.has(p.name), ed = p.name in overrides, en = p.name in names;
+    return `<label class="item${on ? " on" : ""}" data-i="${i}">
+      <input type="checkbox"${on ? " checked" : ""}>
+      <input class="n${en ? " edited" : ""}" value="${esc(names[p.name] ?? p.name)}" placeholder="${esc(p.name)}" title="${en ? "Nombre en el flyer (CSV: " + esc(p.name) + "). Borralo para volver al original" : "Clic para cambiar el nombre en el flyer"}">
+      <input class="p${ed ? " edited" : ""}" value="${fmt(priceOf(p))}" placeholder="$ —" title="${ed ? "Precio editado (CSV: " + fmt(p.price) + "). Borralo para volver al del CSV" : "Clic para editar el precio"}">
+    </label>`;
+  }).join("") : `<div class="empty">${products.length ? "No hay productos que coincidan." : "No se pudo leer <b>productos.csv</b>.<br>Abrí la app con <b>iniciar.bat</b> o usá “Abrir CSV…”."}</div>`;
+  const n = selected.size;
+  $("count").innerHTML = `<b>${n}</b> producto${n === 1 ? "" : "s"} en el flyer`;
+}
+$("list").addEventListener("change", e => {
+  const it = e.target.closest(".item"); if (!it) return;
+  const p = products[+it.dataset.i];
+  if (e.target.type === "checkbox") {
+    e.target.checked ? selected.add(p.name) : selected.delete(p.name);
+    it.classList.toggle("on", e.target.checked);
+  } else if (e.target.classList.contains("n")) {
+    const raw = e.target.value.replace(/\s+/g, " ").trim();
+    if (!raw || raw === p.name || raw === clean(p.name)) delete names[p.name]; else names[p.name] = raw;
+    e.target.value = names[p.name] ?? p.name;
+    e.target.classList.toggle("edited", p.name in names);
+    e.target.title = p.name in names ? `Nombre en el flyer (CSV: ${p.name}). Borralo para volver al original` : "Clic para cambiar el nombre en el flyer";
+  } else if (e.target.classList.contains("p")) {
+    const raw = e.target.value.trim();
+    if (!raw) delete overrides[p.name]; else overrides[p.name] = parsePrice(raw);
+    if (overrides[p.name] === p.price) delete overrides[p.name];
+    e.target.value = fmt(priceOf(p));
+    e.target.classList.toggle("edited", p.name in overrides);
+  }
+  save(); renderFlyer();
+  $("count").innerHTML = `<b>${selected.size}</b> producto${selected.size === 1 ? "" : "s"} en el flyer`;
+});
+const isField = t => t.classList.contains("p") || t.classList.contains("n");
+$("list").addEventListener("click", e => { if (isField(e.target)) e.preventDefault(); });
+$("list").addEventListener("keydown", e => { if (e.key === "Enter" && isField(e.target)) e.target.blur(); });
+$("q").addEventListener("input", renderList);
+$("onlySel").addEventListener("change", renderList);
+$("selVisible").onclick = () => { visible().forEach(p => selected.add(p.name)); save(); renderList(); renderFlyer(); };
+$("clearAll").onclick = () => { selected.clear(); save(); renderList(); renderFlyer(); };
+$("loadCsv").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  setProducts(parseCSV(await f.text()), f.name);
+  e.target.value = "";
+};
+
+/* ---------- flyer ---------- */
+function renderFlyer() {
+  const box = $("tables"), warn = $("warn");
+  const items = products.filter(p => selected.has(p.name));   // mismo orden que el CSV
+  warn.style.display = "none";
+  if (!items.length) {
+    box.innerHTML = `<div class="placeholder">Elegí productos de la lista<br>para armar el flyer</div>`;
+    return;
+  }
+  // medidas disponibles
+  box.innerHTML = ""; const avail = box.clientHeight;
+  const MAX_RH = 46, MIN_RH = 20;
+  const fit = (rows) => {                         // alto de fila que entra con N filas
+    const hh = Math.min(48, Math.max(30, avail * .07));
+    const gap = 5;
+    return { hh, gap, rh: Math.min(MAX_RH, (avail - hh - gap * (rows + 2)) / rows) };
+  };
+  let cols = 1, m = fit(items.length);
+  if (m.rh < 30 && items.length > 1) { cols = 2; m = fit(Math.ceil(items.length / 2)); }
+  if (m.rh < MIN_RH) {
+    warn.textContent = `Son demasiados productos para una hoja (${items.length}). El texto queda muy chico: probá con menos.`;
+    warn.style.display = "block";
+    m.rh = Math.max(m.rh, 12); m.gap = 2;
+  }
+  const fs = cols === 1 ? Math.min(20, m.rh * .44) : Math.min(16, m.rh * .48);
+  box.style.cssText = `--rh:${m.rh}px;--hh:${m.hh}px;--gap:${m.gap}px;--fs:${fs}px;--hf:${cols === 1 ? 19 : 16}px;--pw:${cols === 1 ? 190 : 112}px;` +
+                      `width:${cols === 1 ? 640 : 700}px;align-items:${cols === 1 ? "center" : "flex-start"}`;
+  const per = Math.ceil(items.length / cols);
+  let html = "";
+  for (let c = 0; c < cols; c++) {
+    const part = items.slice(c * per, (c + 1) * per);
+    html += `<table><thead><tr><th class="p">PRODUCTO</th><th class="c">PRECIO</th></tr></thead><tbody>` +
+      part.map(p => `<tr><td class="name">${esc(nameOf(p))}</td><td class="price">${fmt(priceOf(p))}</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+  box.innerHTML = html;
+  // si algún nombre largo ocupa 2 líneas y se pasa, achicar un poco
+  let guard = 0, f = fs;
+  while (box.scrollHeight > avail + 1 && guard++ < 20) { f *= .94; box.style.setProperty("--fs", f + "px"); }
+}
+
+/* ---------- escala de la vista previa ---------- */
+function fitPreview() {
+  const st = $("stage"), pad = 40;
+  const s = Math.min((st.clientWidth - pad) / 794, (st.clientHeight - pad) / 1123, 1.2);
+  $("scaler").style.transform = `scale(${s})`;
+  $("scaler").style.margin = `${(1123 * (s - 1)) / 2}px ${(794 * (s - 1)) / 2}px`;
+}
+window.addEventListener("resize", fitPreview);
+
+/* ---------- exportar ---------- */
+$("pdf").onclick = () => window.print();
+$("png").onclick = async () => {
+  if (!window.html2canvas) { alert("No se pudo cargar el exportador de PNG (requiere internet). Usá Imprimir / PDF."); return; }
+  const btn = $("png"); btn.disabled = true; btn.textContent = "Generando…";
+  const sc = $("scaler"), t = sc.style.transform; sc.style.transform = "none";
+  try {
+    await document.fonts.ready;
+    const canvas = await html2canvas($("flyer"), { scale: 3, backgroundColor: "#fff", useCORS: true });
+    const a = document.createElement("a");
+    a.download = "Lista_de_Precios.png"; a.href = canvas.toDataURL("image/png"); a.click();
+  } finally { sc.style.transform = t; btn.disabled = false; btn.textContent = "Descargar PNG"; }
+};
+
+/* ---------- inicio ---------- */
+fitPreview();
+document.fonts.ready.then(renderFlyer);
+fetch(CSV_URL, { cache: "no-store" })
+  .then(r => { if (!r.ok) throw 0; return r.text(); })
+  .then(t => setProducts(parseCSV(t), "productos.csv"))
+  .catch(() => { $("meta").textContent = "No se encontró productos.csv"; renderList(); renderFlyer(); });
+</script>
+</body>
+</html>

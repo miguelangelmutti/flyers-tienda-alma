@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lista de Precios</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800&family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  :root{
+    --ink:#2b2b2b;
+    --pink:#f59b9a; --coral:#f58751; --yellow:#f7e686; --peach:#fac670; --salmon:#f8a895;
+    --pink-soft:#fde6e5; --yellow-soft:#fdf8dc; --line:#f6cfcc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff;overflow:hidden;height:296.5mm}
+  .page{position:relative;width:210mm;height:296.5mm;overflow:hidden;background:#fff;color:var(--ink);font-family:'Raleway',sans-serif}
+  .deco{position:absolute;pointer-events:none}
+  .leaf{opacity:.22;width:72px}
+  .content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;height:100%;padding-top:18px}
+
+  .logo{width:150px;height:150px;mix-blend-mode:multiply}
+  .ig{display:flex;align-items:center;gap:8px;font-family:'Open Sans';font-size:21px;margin-top:0}
+  .ig svg{width:26px;height:26px}
+  h1{font-weight:800;font-size:46px;letter-spacing:.3px;margin-top:8px;line-height:1}
+  .sub{font-family:'Open Sans';font-size:15px;letter-spacing:2px;margin-top:4px;text-transform:uppercase}
+
+  table{border-collapse:separate;border-spacing:6px 5px;margin-top:10px;width:640px}
+  th{height:48px;border-radius:12px;font-weight:800;font-size:19px;line-height:1.05;color:var(--ink)}
+  th small{display:block;font-family:'Open Sans';font-weight:600;font-size:13px}
+  th.p{background:var(--pink);text-align:left;padding-left:18px;width:250px}
+  th.c1{background:var(--coral)} th.c2{background:var(--yellow)} th.c3{background:var(--peach)}
+  td{height:48px;border-radius:10px}
+  td.name{background:var(--pink-soft);font-weight:700;font-size:20px;padding-left:10px}
+  tr:nth-child(even) td.name{background:var(--yellow-soft)}
+  td.name span{display:flex;align-items:center;gap:10px}
+  td.name svg{width:30px;height:30px;flex:none}
+  td.price{background:#fff;border:2px solid var(--line);font-family:'Montserrat';font-weight:700;font-size:21px;text-align:center}
+
+  .info{display:flex;gap:12px;margin-top:12px;width:660px}
+  .pill{flex:1;display:flex;align-items:center;gap:8px;height:46px;border-radius:12px;font-family:'Montserrat';font-weight:700;font-size:16px;padding:0 10px 0 8px;white-space:nowrap}
+  .pill img{height:36px}
+  .pill.h{background:var(--salmon)} .pill.a{background:var(--peach)}
+  .tag{font-family:'Open Sans';font-size:17px;margin-top:9px}
+
+  .contact{display:flex;align-items:center;justify-content:space-between;width:540px;margin-top:9px;border:5px solid #fbe3e3;border-radius:26px;padding:8px 18px 8px 34px}
+  .contact .t{font-weight:800;font-size:30px;line-height:1.02;text-align:center}
+  .contact .wa{display:flex;align-items:center;gap:10px;margin-top:6px;font-family:'Montserrat';font-weight:700;font-size:28px}
+  .contact .wa img{height:36px}
+  .contact .qr{height:118px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- decoración (ilustraciones de Flyer.pdf) -->
+  <img class="deco" src="img/bottle_pump_pink.png" style="left:-38px;top:20px;width:150px;transform:rotate(-14deg)">
+  <img class="deco" src="img/pump_orange.png" style="right:-4px;top:30px;width:120px;transform:scaleX(-1)">
+  <img class="deco" src="img/sponge_yellow_r.png" style="right:-52px;top:420px;width:110px">
+  <img class="deco" src="img/sponge_pink.png" style="left:0;top:640px;width:90px;transform:scaleX(-1)">
+  <img class="deco" src="img/spray_pink.png" style="right:-20px;bottom:20px;width:90px">
+  <img class="deco" src="img/sponge_yellow.png" style="left:-26px;bottom:44px;width:80px;transform:rotate(20deg)">
+
+  <img class="deco leaf" src="img/leaf.png" style="left:170px;top:-10px;transform:rotate(-30deg)">
+  <img class="deco leaf" src="img/leaf.png" style="left:560px;top:-14px;transform:rotate(200deg)">
+  <img class="deco leaf" src="img/leaf.png" style="left:-10px;top:300px;transform:rotate(60deg)">
+  <img class="deco leaf" src="img/leaf.png" style="right:-14px;top:300px;transform:rotate(120deg)">
+  <img class="deco leaf" src="img/leaf.png" style="right:-20px;top:620px;transform:rotate(100deg)">
+  <img class="deco leaf" src="img/leaf.png" style="left:-16px;top:900px;transform:rotate(70deg)">
+  <img class="deco leaf" src="img/leaf.png" style="left:360px;bottom:-26px;transform:rotate(-60deg)">
+  <img class="deco leaf" src="img/leaf.png" style="right:96px;bottom:-30px;transform:rotate(-120deg)">
+
+  <img class="deco" src="img/spark_orange.png" style="left:176px;top:110px;width:38px">
+  <img class="deco" src="img/spark_gold.png" style="left:142px;top:170px;width:24px">
+  <img class="deco" src="img/spark_bubble.png" style="left:560px;top:120px;width:50px">
+  <img class="deco" src="img/spark_gold.png" style="left:612px;top:196px;width:24px">
+  <img class="deco" src="img/spark_orange.png" style="left:52px;top:560px;width:30px">
+  <img class="deco" src="img/spark_gold.png" style="right:44px;top:780px;width:26px">
+  <img class="deco" src="img/spark_orange.png" style="left:70px;top:860px;width:30px">
+
+  <div class="content">
+    <img class="logo" src="img/logo.png" alt="Alma Boutique de Limpieza">
+    <div class="ig">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#g)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#g)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#d62976"/></svg>
+      @SomosTiendaAlma
+    </div>
+    <h1>Lista de Precios</h1>
+    <div class="sub">Artículos de limpieza</div>
+
+    <table>
+      <thead><tr>
+        <th class="p">PRODUCTO</th>
+        <th class="c1">1 LITRO</th>
+        <th class="c2">1/2 LITRO<small>(500 ml)</small></th>
+        <th class="c3">1/4 LITRO<small>(250 ml)</small></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <div class="info">
+      <div class="pill h"><img src="img/calendar.png" alt="">Lun a Sab 9 a 13 y 16 a 20</div>
+      <div class="pill a"><img src="img/map.png" alt="">Ituzaingó 2546 - Lanús Este</div>
+    </div>
+    <div class="tag">RECARGAMOS BIDONES Y HACEMOS ENVIOS</div>
+
+    <div class="contact">
+      <div>
+        <div class="t">Hacé tu<br>pedido acá</div>
+        <div class="wa"><img src="img/whatsapp.png" alt="">11-6832-9542</div>
+      </div>
+      <img class="qr" src="img/qr.png" alt="QR">
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== PRECIOS: completá acá (dejá "" para que quede en blanco) =====
+   [producto, icono, 1 litro, 1/2 litro, 1/4 litro]                    */
+const PRODUCTOS = [
+  ["Limpia horno",     "spray", "", "", ""],
+  ["Desengrasante",    "spray", "", "", ""],
+  ["Limpia vidrios",   "spray", "", "", ""],
+  ["Insecticida",      "spray", "", "", ""],
+  ["Mata yuyos",       "jug",   "", "", ""],
+  ["Jabón para manos", "pump",  "", "", ""],
+  ["Alcohol etílico",  "jug",   "", "", ""],
+  ["Perfumina",        "spray", "", "", ""],
+  ["Repelente",        "spray", "", "", ""],
+];
+
+const S = 'stroke="#2b2b2b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+const ICON = {
+  spray: c => `<svg viewBox="0 0 32 32"><path d="M11 4h8l5 3-1 2-4-1v3h-6V4z" fill="#fff" ${S}/><path d="M12 11h6l1 4h-8z" fill="${c}" ${S}/><path d="M10 15h10c2 3 2 6 2 9v4a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-4c0-3 0-6 2-9z" fill="${c}" ${S}/><rect x="11" y="19" width="8" height="7" rx="2" fill="#fff" ${S}/></svg>`,
+  jug:   c => `<svg viewBox="0 0 32 32"><rect x="12" y="3" width="7" height="4" rx="1" fill="#fff" ${S}/><path d="M11 7h9l3 5v16a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V12z" fill="${c}" ${S}/><rect x="11" y="16" width="9" height="8" rx="2" fill="#fff" ${S}/></svg>`,
+  pump:  c => `<svg viewBox="0 0 32 32"><path d="M14 3h7v2h-4v4h-3z" fill="#fff" ${S}/><rect x="13" y="9" width="6" height="3" fill="#fff" ${S}/><path d="M11 12h10a3 3 0 0 1 3 3v13a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V15a3 3 0 0 1 3-3z" fill="${c}" ${S}/><rect x="11" y="17" width="10" height="8" rx="2" fill="#fff" ${S}/></svg>`,
+};
+const COLORS = ["#f59b9a","#f58751","#f7e686","#fac670"];
+
+document.getElementById("rows").innerHTML = PRODUCTOS.map(([n, ic, a, b, c], i) =>
+  `<tr><td class="name"><span>${ICON[ic](COLORS[i % 4])}${n}</span></td>` +
+  [a, b, c].map(v => `<td class="price">${v}</td>`).join("") + `</tr>`
+).join("");
+</script>
+</body>
+</html>
